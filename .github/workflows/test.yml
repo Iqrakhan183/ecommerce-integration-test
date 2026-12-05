@@ -37,6 +37,12 @@ jobs:
       - name: Install dependencies
         run: npm install
 
+      # Create users table in GitHub PostgreSQL
+      - name: Create database tables
+        run: psql -h localhost -U postgres -d ecommerce_test -f schema.sql
+        env:
+          PGPASSWORD: postgres
+
       - name: Run tests
         run: npm test
         env:
